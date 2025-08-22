@@ -1,0 +1,36 @@
+<div class="mat-elevation-z2" style="width: 30%; padding: 30px; margin: 50px auto; display: flex;justify-content: center;">
+    <form [formGroup]="formEquipo">
+        <div class="flex">
+            <mat-form-field>
+                <mat-label>Nombre</mat-label>
+                <input matInput formControlName="nombre">
+            </mat-form-field>
+        </div>
+        <div class="flex">
+            <mat-form-field>
+                <mat-label>Representante</mat-label>
+                <input matInput formControlName="representante">
+            </mat-form-field>
+        </div>
+        <div class="flex">
+            <mat-form-field>
+                <mat-label>Fecha de Creación</mat-label>
+                <input matInput type="date" formControlName="fecha_creacion">
+            </mat-form-field>
+        </div>
+        <div class="flex">
+            <mat-form-field>
+                <mat-label>Campeonato</mat-label>
+                <mat-select formControlName="id_campeonato">
+                    <mat-option *ngFor="let camp of listaCampeonatos" [value]="camp.id_campeonato">
+                        {{ camp.nombre }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="flex">
+            <button mat-flat-button color="primary" type="button" (click)="guardar()">Guardar</button>
+            <button mat-flat-button color="warn" type="button" (click)="volver()" style="margin-left: 8px;">Volver</button>
+        </div>
+    </form>
+</div>
